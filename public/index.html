@@ -1,7 +1,6 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Tide Hoarders · Polar Crown</title><link rel="stylesheet" href="style.css">
-<main><canvas width="1920" height="1080" aria-label="Tide Hoarders arena"></canvas>
-<div id="menu"></div><button id="pause" hidden aria-label="Pause">II</button>
-<div id="pad" hidden><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button><i></i><button data-key="KeyS">Slide</button><button data-key="KeyW">Jump</button></div>
-</main><div id="rotate">Rotate to landscape to play</div>
-<script src="js/config.js"></script><script src="js/y8.js"></script><script src="js/audio.js"></script><script src="js/worlds.js"></script><script src="js/engine.js"></script><script src="js/daily.js"></script><script src="js/art.js"></script><script src="js/game.js"></script></html>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tide Hoarders · Polar Crown</title><link rel="stylesheet" href="style.css"></head><body>
+<main><div id="arena"><canvas width="1920" height="1080" aria-label="Tide Hoarders arena"></canvas><button id="pause" hidden aria-label="Pause">II</button></div>
+<div id="pad" hidden aria-label="Touch controls"><div class="move"><button data-key="KeyA" aria-label="Move left">‹</button><button data-key="KeyD" aria-label="Move right">›</button></div><div class="action"><button data-key="KeyW" aria-label="Jump">Jump ↑</button><button data-key="KeyS" aria-label="Slide">Slide</button></div></div>
+<aside id="mobile-info" hidden><div class="mobile-title">TIDE HOARDERS <span>POLAR CROWN</span></div><div class="mobile-stats"><div><small>Banked</small><b id="mobile-score">0</b></div><div><small>Stack</small><b id="mobile-stack">0/12</b></div><div><small>Life / wave</small><b id="mobile-life">3 / 0</b></div></div><p id="mobile-tip"></p><small class="mobile-hint">Rotate for a larger arena · Hold arrows and jump or slide</small></aside><div id="menu"></div></main>
+<script src="js/config.js"></script><script src="js/y8.js"></script><script src="js/audio.js"></script><script src="js/worlds.js"></script><script src="js/engine.js"></script><script src="js/daily.js"></script><script src="js/art.js"></script><script src="js/game.js"></script></body></html>

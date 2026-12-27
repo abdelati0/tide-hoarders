@@ -1,1 +1,1 @@
-{"name":"tide-hoarders","version":"5.0.0","private":true,"engines":{"node":">=22"},"scripts":{"start":"node server.js","test":"node tests/check.js && node tests/v5.js && node tests/v5-network.js"}}
+{"name":"tide-hoarders","version":"6.0.0","private":true,"engines":{"node":">=22"},"scripts":{"start":"node server.js","test":"node tests/check.js && node tests/v5.js && node tests/v5-network.js && node tests/v6-ads.js"}}

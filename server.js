@@ -72,9 +72,9 @@ http.createServer((req,res)=>{
  }catch{}res.writeHead(204);res.end()});return
  }
  let file=u.pathname==='/'?'/index.html':u.pathname
- if(!/^\/(js\/)?[a-z0-9-]+\.(html|js|css)$/.test(file)){res.writeHead(404);return res.end()}
+ if(!/^\/(js\/)?[a-z0-9-]+\.(html|js|css)$/.test(file)&&!/^\/assets\/[a-z0-9-]+\.webp$/.test(file)){res.writeHead(404);return res.end()}
  fs.readFile(__dirname+'/public'+file,(err,data)=>{
  if(err){res.writeHead(404);return res.end()}
- res.setHeader('Content-Type',({'js':'text/javascript','css':'text/css','html':'text/html'})[file.split('.').pop()]+'; charset=utf-8');res.end(data)
+ res.setHeader('Content-Type',({'js':'text/javascript; charset=utf-8','css':'text/css; charset=utf-8','html':'text/html; charset=utf-8','webp':'image/webp'})[file.split('.').pop()]);res.end(data)
  })
 }).listen(process.env.PORT||8080,'0.0.0.0')
