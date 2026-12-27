@@ -34,7 +34,8 @@ const raw=[
  ['Royal Storm',9,'steps',85,.86,13,2.7,3,95,4,0,'The fastest tide and strongest gusts.'],
  ['Emperor’s Trial',9,'caves',90,.86,13,2.6,3,105,4,9,'Final boss: master every mechanic.']
 ];
-const stages=raw.map((r,i)=>({id:i+1,name:r[0],theme:themes[r[1]],layout:r[2],wind:r[3],grip:r[4],interval:r[5],warning:r[6],hazard:r[7],goal:r[8],waves:r[9],boss:r[10],description:r[11],richness:.22+i*.012}));
+const mechanics=["Calm coast","Reversing gusts","Cracked ice","Icefall","Thermal vents","Shifting banks","Riptide","Sinking shelves","Crystal collapse","Crown storm"];
+const stages=raw.map((r,i)=>({id:i+1,name:r[0],theme:themes[r[1]],layout:r[2],wind:r[3],grip:r[4],interval:r[5],warning:r[6],hazard:r[7],goal:r[8],waves:r[9],boss:r[10],description:r[11],mechanic:mechanics[r[1]],biome:r[1],richness:.22+i*.012}));
 function platforms(stage){
  const P=(id,x,y,w,move=0)=>({id,x,y,w,h:14,baseX:x,move,prevX:x});
  const a=[P('ground',0,450,960),P('home1',0,320,170),P('home2',790,320,170)];
@@ -45,7 +46,7 @@ function platforms(stage){
  bridges:[['left',175,385,175],['right',610,385,175],['moving1',355,385,125,47],['moving2',480,315,125,47],['top',420,245,120]],
  caves:[['left',175,385,155],['right',630,385,155],['midleft',350,385,100],['midright',510,385,100],['center',395,320,170],['top',425,250,110]]
  };
- return a.concat(layouts[stage.layout].map(x=>P(...x)));
+ return a.concat(layouts[stage.layout].map(x=>{let p=P(...x);p.fragile=[2,7,8,9].includes(stage.biome)&&!/^left|^right/.test(p.id);p.stress=0;p.broken=0;return p;}));
 }
 const World={stages,themes,platforms};if(typeof module!=='undefined')module.exports=World;else root.World=World;
 })(typeof globalThis!=='undefined'?globalThis:this);
